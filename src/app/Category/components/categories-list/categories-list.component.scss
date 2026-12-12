@@ -1,0 +1,43 @@
+.management-page {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 2rem 1.25rem;
+}
+
+.page-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+.actions button + button {
+  margin-left: 0.25rem;
+}
+
+.actions svg {
+  height: 20px;
+  width: 20px;
+}
+
+.color-preview {
+  border: 1px solid #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  height: 0.9rem;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  width: 0.9rem;
+}

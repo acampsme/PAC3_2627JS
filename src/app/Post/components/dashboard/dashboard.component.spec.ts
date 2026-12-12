@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Store } from '@ngrx/store';
+import { of } from 'rxjs';
 
 import { DashboardComponent } from './dashboard.component';
 
@@ -8,9 +10,17 @@ describe('DashboardComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DashboardComponent ]
-    })
-    .compileComponents();
+      declarations: [DashboardComponent],
+      providers: [
+        {
+          provide: Store,
+          useValue: {
+            select: () => of({ posts: [] }),
+            dispatch: jasmine.createSpy('dispatch'),
+          },
+        },
+      ],
+    }).compileComponents();
   });
 
   beforeEach(() => {

@@ -38,6 +38,11 @@ const routes: Routes = [
     canActivate: [AuthGuard],
   },
   {
+    path: 'user/post',
+    component: PostFormComponent,
+    canActivate: [AuthGuard],
+  },
+  {
     path: 'user/post/:id',
     component: PostFormComponent,
     canActivate: [AuthGuard],
@@ -45,6 +50,11 @@ const routes: Routes = [
   {
     path: 'categories',
     component: CategoriesListComponent,
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'user/category',
+    component: CategoryFormComponent,
     canActivate: [AuthGuard],
   },
   {

@@ -1,0 +1,17 @@
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page-content {
+  flex: 1;
+}
+
+.global-toast {
+  bottom: 1.5rem;
+  left: 50%;
+  position: fixed;
+  transform: translateX(-50%);
+  z-index: 1100;
+}

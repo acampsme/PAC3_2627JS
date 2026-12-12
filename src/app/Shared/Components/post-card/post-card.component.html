@@ -1,0 +1,31 @@
+<mat-card class="post-card">
+  <mat-card-header>
+    <mat-card-title>{{ item.title }}</mat-card-title>
+    <mat-card-subtitle>Published by {{ item.userAlias }}</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="categories">
+      <span
+        *ngFor="let category of item.categories || []"
+        class="badge"
+        [ngStyle]="{ 'background-color': category.css_color }"
+      >
+        {{ category.title }}
+      </span>
+    </div>
+    <p>{{ item.description }}</p>
+    <div class="post-stats">
+      <span>Likes: {{ item.num_likes }}</span>
+      <span>Dislikes: {{ item.num_dislikes }}</span>
+    </div>
+    <p class="publication-date">
+      Publication date: {{ item.publication_date | formatDate: 3 }}
+    </p>
+  </mat-card-content>
+
+  <mat-card-actions *ngIf="showButtons">
+    <button mat-button type="button" (click)="like.emit(item.postId)">Like</button>
+    <button mat-button type="button" (click)="dislike.emit(item.postId)">Dislike</button>
+  </mat-card-actions>
+</mat-card>

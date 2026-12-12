@@ -1,0 +1,12 @@
+<div
+  *ngIf="loading$ | async"
+  class="loading-overlay"
+  role="status"
+  aria-live="polite"
+  aria-label="Loading"
+>
+  <div class="loading-indicator">
+    <mat-spinner diameter="64" color="accent"></mat-spinner>
+    <span>Loading...</span>
+  </div>
+</div>

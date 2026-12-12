@@ -1,4 +1,17 @@
-<div *ngIf="posts">
-  <p>Num likes: {{ numLikes }}</p>
-  <p>Num dislikes: {{ numDislikes }}</p>
-</div>
+<main class="dashboard">
+  <h1>Engagement dashboard</h1>
+  <section class="chart-card" aria-label="Likes and dislikes chart">
+    <h2>Post reactions</h2>
+    <p *ngIf="chartError" role="alert">{{ chartError }}</p>
+    <div class="chart-container" [hidden]="!!chartError">
+      <canvas
+        #reactionsChart
+        role="img"
+        aria-label="Bar chart comparing likes and dislikes"
+      >
+        Likes: {{ numLikes }}. Dislikes: {{ numDislikes }}.
+      </canvas>
+    </div>
+    <p class="chart-summary">Likes: {{ numLikes }} · Dislikes: {{ numDislikes }}</p>
+  </section>
+</main>

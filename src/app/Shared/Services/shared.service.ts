@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { throwError } from 'rxjs';
+import { NotificationService } from './notification.service';
 
 export interface ResponseError {
   statusCode: number;
@@ -16,42 +17,24 @@ export interface ResponseError {
   providedIn: 'root',
 })
 export class SharedService {
-  constructor() {}
+  constructor(private notifications: NotificationService) {}
 
   async managementToast(
-    element: string,
+    _element: string,
     validRequest: boolean,
     error?: ResponseError
   ): Promise<void> {
-    const toastMsg = document.getElementById(element);
-    if (toastMsg) {
-      if (validRequest) {
-        toastMsg.className = 'show requestOk';
-        toastMsg.textContent = 'Form submitted successfully.';
-        await this.wait(2500);
-        toastMsg.className = toastMsg.className.replace('show', '');
-      } else {
-        toastMsg.className = 'show requestKo';
-        if (error?.messageDetail) {
-          toastMsg.textContent =
-            'Error on form submitted, show logs. Message: ' +
-            error?.message +
-            '. Message detail: ' +
-            error?.messageDetail +
-            '. Status code: ' +
-            error?.statusCode;
-        } else {
-          toastMsg.textContent =
-            'Error on form submitted, show logs. Message: ' +
-            error?.message +
-            '. Status code: ' +
-            error?.statusCode;
-        }
-
-        await this.wait(2500);
-        toastMsg.className = toastMsg.className.replace('show', '');
-      }
+    if (validRequest) {
+      this.notifications.success('Form submitted successfully.');
+    } else {
+      const details = error?.messageDetail
+        ? `. Message detail: ${error.messageDetail}`
+        : '';
+      this.notifications.error(
+        `Error on form submitted. Message: ${error?.message}.${details} Status code: ${error?.statusCode}`
+      );
     }
+    await this.wait(2500);
   }
 
   errorLog(error: ResponseError): void {
@@ -60,6 +43,7 @@ export class SharedService {
     console.error('message:', error.message);
     console.error('messageDetail:', error.messageDetail);
     console.error('statusCode:', error.statusCode);
+    this.notifications.error(error.message || 'The request failed.');
   }
 
   async wait(ms: number) {

@@ -1,0 +1,41 @@
+<mat-toolbar class="site-toolbar" aria-label="Menú principal">
+  <a mat-button class="site-brand" routerLink="/home">Blog UOC</a>
+
+  <button
+    mat-icon-button
+    class="mobile-menu-toggle"
+    type="button"
+    [attr.aria-label]="isMenuOpen ? 'Tanca el menú' : 'Obre el menú'"
+    aria-controls="main-navigation"
+    [attr.aria-expanded]="isMenuOpen"
+    (click)="toggleMenu()"
+  >
+    <span class="hamburger-icon" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+  </button>
+
+  <nav
+    id="main-navigation"
+    class="site-navigation"
+    [class.open]="isMenuOpen"
+    aria-label="Navegació principal"
+  >
+    <a mat-button routerLink="/home" routerLinkActive="active" (click)="closeMenu()">Inici</a>
+    <a mat-button routerLink="/dashboard" routerLinkActive="active" (click)="closeMenu()">Dashboard</a>
+
+    <ng-container *ngIf="isAuthenticated$ | async; else publicLinks">
+      <a mat-button routerLink="/posts" routerLinkActive="active" (click)="closeMenu()">Els meus posts</a>
+      <a mat-button routerLink="/categories" routerLinkActive="active" (click)="closeMenu()">Categories</a>
+      <a mat-button routerLink="/profile" routerLinkActive="active" (click)="closeMenu()">Perfil</a>
+      <button mat-button type="button" (click)="logout()">Tancar sessió</button>
+    </ng-container>
+
+    <ng-template #publicLinks>
+      <a mat-button routerLink="/login" routerLinkActive="active" (click)="closeMenu()">Iniciar sessió</a>
+      <a mat-button routerLink="/register" routerLinkActive="active" (click)="closeMenu()">Registrar-se</a>
+    </ng-template>
+  </nav>
+</mat-toolbar>

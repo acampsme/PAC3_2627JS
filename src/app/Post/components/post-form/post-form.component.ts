@@ -17,7 +17,6 @@ import { PostDTO } from '../../models/post.dto';
 @Component({
   selector: 'app-post-form',
   templateUrl: './post-form.component.html',
-  styleUrls: ['./post-form.component.scss'],
 })
 export class PostFormComponent implements OnInit {
   post: PostDTO;
